@@ -1,0 +1,24 @@
+<odoo>
+    <template id="account_move_line_inherit_report" inherit_id="account.report_invoice_document">
+        <xpath expr="//table//thead//tr//th[@name='th_quantity']" position="after">
+                <t t-if="o.move_type == 'in_invoice'">
+                    <th name="bonus_qty" class="text-left" >Bonus Qty</th>
+                    <th name="total_qty" class="text-left" >Total Qty</th>
+                </t>
+        </xpath>
+        <xpath expr="//table//tbody//tr//t[1]//td[2]" position="after">
+             <t t-if="line.move_type == 'in_invoice'">
+                <td class="text-center">
+                     <span t-field="line.bonus_qty"/>
+                </td>
+             </t>
+        </xpath>
+        <xpath expr="//table//tbody//tr//t[1]//t" position="after">
+            <t t-if="line.move_type == 'in_invoice'">
+                 <td class="text-center">
+                    <span t-field="line.total_qty"/>
+                </td>
+            </t>
+        </xpath>
+    </template>
+</odoo>

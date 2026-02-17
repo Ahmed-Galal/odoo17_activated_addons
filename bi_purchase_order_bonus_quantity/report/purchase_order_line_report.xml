@@ -1,0 +1,18 @@
+<odoo>
+    <template id="purchase_inherit_report" inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//table//thead//tr//th[@name='th_quantity']" position="after">
+                <th name="bonus_qty" class="text-left" >Bonus Qty</th>
+                <th name="total_qty" class="text-left" >Total Qty</th>
+        </xpath>
+        <xpath expr="//table//tbody//tr//t[1]//td[4]" position="after">
+                <td class="text-center">
+                     <span t-field="line.bonus_qty"/>
+                </td>
+        </xpath>
+        <xpath expr="//table//tbody//tr//t[1]//td[5]" position="after">
+                <td class="text-center">
+                    <span t-field="line.total_qty"/>
+                </td>
+        </xpath>
+    </template>
+</odoo>
